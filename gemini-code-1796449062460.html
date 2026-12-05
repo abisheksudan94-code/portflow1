@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditya Cosmetic — Beauty, Makeup &amp; Skincare Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f7;
+  --surface:#ffffff;
+  --soft-pink:#fff0f5;
+  --pink:#fc2779;
+  --pink-dark:#e80071;
+  --pink-light:#ffe3ee;
+  --ink:#191919;
+  --mute:#6e6e6e;
+  --line:#e8e8e8;
+  --ok:#0f8a4c;
+  --ok-bg:#e8f7ef;
+  --star:#f59e0b;
+  --shadow:0 4px 16px rgba(25,25,25,.06);
+  --shadow-hover:0 10px 26px rgba(252,39,121,.14);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121013;
+    --surface:#1c191e;
+    --soft-pink:#2a1721;
+    --pink:#ff3b88;
+    --pink-dark:#fc2779;
+    --pink-light:#381c2a;
+    --ink:#f4f2f5;
+    --mute:#a6a0ab;
+    --line:#2e2932;
+    --ok:#34d399;
+    --ok-bg:#142e23;
+    --shadow:0 4px 16px rgba(0,0,0,.35);
+    --shadow-hover:0 10px 26px rgba(255,59,136,.22);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+/* Top Nykaa-style Announcement Ribbon */
+.promo-strip{
+  background:linear-gradient(90deg,var(--pink-dark),var(--pink),#ff579a);
+  color:#fff;
+  text-align:center;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.03em;
+  padding:8px 14px;
+}
+
+/* Sticky Main Header */
+header{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:20;
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 10px rgba(0,0,0,.04);
+}
+.hdr-top{
+  max-width:1240px;
+  margin:0 auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  text-decoration:none;
+  flex-shrink:0;
+}
+.brand-name{
+  font-size:1.45rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--pink);
+  line-height:1.05;
+}
+.brand-sub{
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  color:var(--mute);
+  text-transform:uppercase;
+}
+
+/* Search Bar */
+.search-wrap{
+  flex:1;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-wrap svg{
+  position:absolute;
+  left:13px;
+  width:17px;
+  height:17px;
+  color:var(--mute);
+  pointer-events:none;
+}
+.search-wrap input{
+  width:100%;
+  padding:10px 14px 10px 38px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:.9rem;
+  transition:border-color .2s,background .2s;
+}
+.search-wrap input:focus{
+  outline:none;
+  border-color:var(--pink);
+  background:var(--surface);
+}
+
+/* Header Action Buttons */
+.hdr-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
+}
+.wish-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--soft-pink);
+  color:var(--pink);
+  border:1px solid var(--pink-light);
+  border-radius:8px;
+  padding:9px 13px;
+  font-weight:700;
+  font-size:.86rem;
+  transition:all .18s;
+}
+.wish-btn:hover,.wish-btn.active{
+  background:var(--pink);
+  color:#fff;
+  border-color:var(--pink);
+}
+.bag-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--pink);
+  color:#fff;
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  font-weight:700;
+  font-size:.88rem;
+  box-shadow:0 4px 12px rgba(252,39,121,.28);
+  transition:background .18s,transform .15s;
+}
+.bag-btn:hover{background:var(--pink-dark);transform:translateY(-1px)}
+
+/* Category Tab Navigation */
+.nav-tabs{
+  max-width:1240px;
+  margin:0 auto;
+  padding:0 18px;
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-top:1px solid var(--line);
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{
+  background:none;
+  border:0;
+  border-bottom:3px solid transparent;
+  color:var(--mute);
+  font-weight:600;
+  font-size:.86rem;
+  padding:10px 12px;
+  white-space:nowrap;
+  transition:color .18s,border-color .18s;
+}
+.nav-tab:hover{color:var(--pink)}
+.nav-tab.on{
+  color:var(--pink);
+  border-bottom-color:var(--pink);
+  font-weight:700;
+}
+
+/* Main Container */
+.wrap{
+  max-width:1240px;
+  margin:0 auto;
+  padding:18px 18px 40px;
+}
+
+/* Nykaa Editorial Pink Promo Banner */
+.hero-banner{
+  background:linear-gradient(120deg,#ffe0ec 0%,#ffc2da 48%,#ff9ec4 100%);
+  border-radius:16px;
+  padding:32px 34px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(252,39,121,.18);
+  color:#191919;
+}
+.hero-copy{max-width:560px;z-index:1}
+.hero-pill{
+  display:inline-block;
+  background:var(--pink);
+  color:#fff;
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 11px;
+  border-radius:99px;
+  margin-bottom:10px;
+}
+.hero-banner h1{
+  margin:0 0 8px;
+  font-size:clamp(1.65rem,3.6vw,2.55rem);
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.02em;
+  color:#191919;
+}
+.hero-banner p{
+  margin:0 0 18px;
+  color:#422331;
+  font-size:.96rem;
+  font-weight:500;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn-pink{
+  background:var(--pink);
+  color:#fff;
+  border:0;
+  border-radius:8px;
+  padding:11px 20px;
+  font-weight:700;
+  font-size:.9rem;
+  box-shadow:0 4px 14px rgba(252,39,121,.3);
+}
+.btn-pink:hover{background:var(--pink-dark)}
+.btn-white{
+  background:#fff;
+  color:var(--pink);
+  border:1px solid var(--pink);
+  border-radius:8px;
+  padding:11px 20px;
+  font-weight:700;
+  font-size:.9rem;
+}
+.btn-white:hover{background:var(--soft-pink)}
+.hero-cards{
+  display:flex;
+  gap:12px;
+  z-index:1;
+}
+.offer-card{
+  background:rgba(255,255,255,.92);
+  border-radius:12px;
+  padding:14px 16px;
+  min-width:135px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(232,0,113,.12);
+}
+.offer-card strong{display:block;font-size:1.25rem;color:var(--pink);font-weight:800}
+.offer-card span{font-size:.78rem;color:#4a333d;font-weight:600}
+
+/* Circular Category Bubbles Row */
+.bubbles-section{margin:22px 0 18px}
+.sec-title{
+  font-size:1.05rem;
+  font-weight:800;
+  margin:0 0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.bubbles{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  padding-bottom:6px;
+  scrollbar-width:none;
+}
+.bubbles::-webkit-scrollbar{display:none}
+.bubble{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  background:none;
+  border:0;
+  padding:4px;
+  min-width:78px;
+  color:var(--ink);
+}
+.bubble-circle{
+  width:66px;
+  height:66px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:1.85rem;
+  border:2px solid transparent;
+  box-shadow:var(--shadow);
+  transition:transform .18s,border-color .18s;
+}
+.bubble:hover .bubble-circle{transform:translateY(-3px);border-color:var(--pink)}
+.bubble.on .bubble-circle{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-light)}
+.bubble span{font-size:.8rem;font-weight:700}
+.bubble.on span{color:var(--pink)}
+
+/* Toolbar: Count & Sort */
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  background:var(--surface);
+  padding:12px 16px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  margin-bottom:18px;
+}
+.count-txt{font-size:.88rem;font-weight:600;color:var(--mute)}
+.count-txt b{color:var(--ink)}
+.sort-box{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600}
+.sort-box select{
+  padding:7px 12px;
+  border-radius:7px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* Nykaa-Style Product Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+  border-color:var(--pink-light);
+}
+.badge-top{
+  position:absolute;
+  top:10px;
+  left:10px;
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:4px 8px;
+  border-radius:4px;
+  z-index:2;
+}
+.badge-best{background:#fff0f5;color:var(--pink);border:1px solid #ffc2da}
+.badge-offer{background:#e8f7ef;color:#0f8a4c;border:1px solid #b8ebd0}
+.heart-btn{
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  font-size:1.05rem;
+  color:#999;
+  z-index:2;
+  transition:transform .15s,color .15s;
+}
+.heart-btn:hover{transform:scale(1.08)}
+.heart-btn.liked{color:var(--pink);border-color:var(--pink-light)}
+
+.pic-box{
+  height:185px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-bottom:1px solid var(--line);
+}
+.pic-emoji{font-size:4.1rem;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.08))}
+.shade-pill{
+  position:absolute;
+  bottom:8px;
+  left:10px;
+  background:rgba(255,255,255,.92);
+  color:#333;
+  font-size:.7rem;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:99px;
+  border:1px solid rgba(0,0,0,.06);
+}
+
+.card-body{
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  flex:1;
+}
+.brand-tag{
+  font-size:.72rem;
+  font-weight:700;
+  color:var(--mute);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.prod-title{
+  margin:0;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+}
+.prod-desc{
+  font-size:.8rem;
+  color:var(--mute);
+}
+.rating-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:2px;
+}
+.star-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  background:var(--soft-pink);
+  color:var(--pink);
+  font-size:.74rem;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:4px;
+}
+.rev-cnt{font-size:.75rem;color:var(--mute);font-weight:500}
+
+.price-row{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  margin-top:4px;
+  flex-wrap:wrap;
+}
+.sell-price{font-size:1.15rem;font-weight:800;color:var(--ink)}
+.mrp-price{font-size:.84rem;color:var(--mute);text-decoration:line-through}
+.off-tag{font-size:.78rem;font-weight:800;color:var(--ok)}
+
+.card-actions{
+  margin-top:auto;
+  padding-top:10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.btn-add{
+  background:var(--surface);
+  color:var(--pink);
+  border:1.5px solid var(--pink);
+  border-radius:8px;
+  padding:9px 6px;
+  font-weight:700;
+  font-size:.82rem;
+  transition:all .18s;
+}
+.btn-add:hover{background:var(--soft-pink)}
+.btn-buy{
+  background:var(--pink);
+  color:#fff;
+  border:1.5px solid var(--pink);
+  border-radius:8px;
+  padding:9px 6px;
+  font-weight:700;
+  font-size:.82rem;
+  transition:background .18s;
+}
+.btn-buy:hover{background:var(--pink-dark);border-color:var(--pink-dark)}
+
+.empty{
+  grid-column:1/-1;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:44px 20px;
+  text-align:center;
+  color:var(--mute);
+}
+
+/* Footer */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:28px 18px 40px;
+  text-align:center;
+  color:var(--mute);
+  font-size:.85rem;
+}
+footer strong{color:var(--pink)}
+
+/* Slide-Over Bag, Payment & WhatsApp Drawer */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(15,15,20,.55);
+  backdrop-filter:blur(2px);
+  display:none;
+  z-index:40;
+}
+.overlay.open{display:block}
+.drawer{
+  position:absolute;
+  right:0;
+  top:0;
+  bottom:0;
+  width:min(460px,100%);
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  box-shadow:-10px 0 32px rgba(0,0,0,.22);
+}
+.drawer-hdr{
+  background:var(--surface);
+  padding:16px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:calc(16px + env(safe-area-inset-top,0px));
+}
+.drawer-hdr h2{margin:0;font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.close-btn{
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--ink);
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  font-size:1.25rem;
+  line-height:1;
+}
+.drawer-body{
+  padding:16px 20px 32px;
+  overflow-y:auto;
+  flex:1;
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));
+}
+
+.d-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:14px;
+}
+.d-card-title{
+  font-size:.88rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--pink);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.bag-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+.bag-item:last-child{border-bottom:0;padding-bottom:0}
+.bag-item-info{display:flex;align-items:center;gap:10px}
+.bag-thumb{
+  width:42px;
+  height:42px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-size:1.4rem;
+  flex-shrink:0;
+}
+.qty-ctrl{display:flex;align-items:center;gap:6px}
+.qty-ctrl button{
+  width:26px;
+  height:26px;
+  border-radius:6px;
+  border:1px solid var(--pink);
+  background:var(--soft-pink);
+  color:var(--pink);
+  font-weight:800;
+}
+.qty-ctrl span{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
+
+/* Nykaa Price Details Breakdown */
+.price-line{
+  display:flex;
+  justify-content:space-between;
+  font-size:.88rem;
+  margin-bottom:7px;
+  color:var(--mute);
+}
+.price-line.save{color:var(--ok);font-weight:700}
+.price-line.grand{
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+  margin-top:8px;
+  margin-bottom:0;
+  font-size:1.08rem;
+  font-weight:800;
+  color:var(--ink);
+}
+
+/* Payment Method Options */
+.pay-opts{display:grid;gap:8px}
+.pay-opt{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 12px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+  cursor:pointer;
+  font-weight:600;
+  font-size:.9rem;
+}
+.pay-opt:has(input:checked){
+  border-color:var(--pink);
+  background:var(--soft-pink);
+}
+.pay-opt input{accent-color:var(--pink);width:16px;height:16px}
+
+.pay-box{
+  margin-top:10px;
+  padding:12px;
+  border-radius:10px;
+  background:var(--soft-pink);
+  border:1px dashed var(--pink);
+  font-size:.86rem;
+}
+.qr-flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qr-img{
+  width:96px;
+  height:96px;
+  border-radius:8px;
+  background:#fff;
+  padding:4px;
+  border:1px solid var(--pink-light);
+}
+.chip-action{
+  display:inline-block;
+  margin-top:6px;
+  margin-right:6px;
+  padding:6px 11px;
+  border-radius:6px;
+  font-size:.78rem;
+  font-weight:700;
+  text-decoration:none;
+  border:1px solid var(--pink);
+  background:#fff;
+  color:var(--pink);
+}
+.chip-action.solid{background:var(--pink);color:#fff}
+.chip-action.wa-ss{background:#25d366;color:#052e16;border-color:#1fb858}
+
+/* Delivery Form */
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px;color:var(--ink)}
+.fld input,.fld textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:.9rem;
+}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--pink);background:var(--surface)}
+
+.err-msg{color:#d93025;font-size:.84rem;font-weight:600;min-height:1.2em;margin:6px 0}
+.wa-cta{
+  width:100%;
+  background:#25d366;
+  color:#052e16;
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  font-weight:800;
+  font-size:1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 6px 16px rgba(37,211,102,.28);
+  transition:filter .18s;
+}
+.wa-cta:hover{filter:brightness(.95)}
+
+.confirm-banner{
+  display:none;
+  margin-top:12px;
+  padding:13px;
+  border-radius:10px;
+  background:var(--ok-bg);
+  border:1px solid var(--ok);
+  font-size:.85rem;
+}
+.confirm-banner.show{display:block}
+.confirm-banner strong{color:var(--ok);display:block;margin-bottom:4px}
+
+@media(max-width:760px){
+  .hdr-top{flex-wrap:wrap;gap:10px}
+  .search-wrap{order:3;flex-basis:100%}
+  .hero-banner{flex-direction:column;align-items:flex-start;padding:24px 20px}
+  .hero-cards{width:100%;justify-content:space-between}
+  .offer-card{flex:1;min-width:0;padding:10px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+  .pic-box{height:150px}
+  .card-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Top Announcement Strip -->
+<div class="promo-strip">
+  BEAUTY BONANZA | Extra 10% Off on Orders Above ₹999 • Free Shipping Across Jammu &amp; India • WhatsApp Support: +91 9797787911
+</div>
+
+<!-- Sticky Header -->
+<header>
+  <div class="hdr-top">
+    <a href="#" class="brand" id="logoReset">
+      <span class="brand-name">ADITYA COSMETIC</span>
+      <span class="brand-sub">Beauty &amp; Luxury</span>
+    </a>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" type="search" placeholder="Search on Aditya Cosmetic for Lipstick, Serum, Kajal, Bridal..." aria-label="Search products">
+    </div>
+
+    <div class="hdr-actions">
+      <button type="button" class="wish-btn" id="wishFilterBtn" title="View Wishlist">
+        ♥ <span id="wc">0</span>
+      </button>
+      <button type="button" class="bag-btn" id="openBagBtn">
+        🛍️ Bag (<span id="cc">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" id="navTabs" aria-label="Product Categories"></nav>
+</header>
+
+<div class="wrap">
+  <!-- Nykaa-Inspired Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-copy">
+      <span class="hero-pill">The Pink Beauty Edit</span>
+      <h1>Up to 35% Off on Bestsellers &amp; Bridal Glam</h1>
+      <p>100% authentic makeup, skincare &amp; luxury fragrances in Jammu. Pick your favourites, pay via UPI or COD, and send your order &amp; payment screenshot on WhatsApp (+91 9797787911).</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn-pink" id="ctaBestsellers">Shop Bestsellers</button>
+        <button type="button" class="btn-white" id="ctaBridal">Bridal Trousseau</button>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="offer-card">
+        <strong>FLAT 30%</strong>
+        <span>Lip &amp; Eye Icons</span>
+      </div>
+      <div class="offer-card">
+        <strong>FREE SHIP</strong>
+        <span>Jammu &amp; Pan-India</span>
+      </div>
+      <div class="offer-card">
+        <strong>1-TAP</strong>
+        <span>WhatsApp Confirm</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Circular Category Bubbles -->
+  <section class="bubbles-section">
+    <div class="sec-title">
+      <span>Shop By Category</span>
+    </div>
+    <div class="bubbles" id="catBubbles"></div>
+  </section>
+
+  <!-- Sort & Count Toolbar -->
+  <div class="toolbar">
+    <div class="count-txt" id="prodCount">Showing <b>20</b> beauty products</div>
+    <div class="sort-box">
+      <label for="sortSel">Sort By:</label>
+      <select id="sortSel">
+        <option value="featured">Featured</option>
+        <option value="rating">Top Rated ★</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="grid" id="grid"></main>
+</div>
+
+<footer>
+  <strong>ADITYA COSMETIC</strong> · Jammu · 100% Authentic Beauty Products · WhatsApp Orders &amp; Payment Screenshots: <strong>+91 9797787911</strong>
+</footer>
+
+<!-- Slide-Over Bag, Payment & WhatsApp Drawer -->
+<div class="overlay" id="overlay">
+  <aside class="drawer" aria-label="Shopping Bag and Checkout">
+    <div class="drawer-hdr">
+      <h2>🛍️ My Beauty Bag (<span id="drawerCount">0</span>)</h2>
+      <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Bag Items -->
+      <div class="d-card">
+        <div class="d-card-title"><span>Selected Items</span></div>
+        <div id="bagItems"></div>
+      </div>
+
+      <!-- Nykaa Price Details -->
+      <div class="d-card" id="priceCard">
+        <div class="d-card-title"><span>Price Details</span></div>
+        <div class="price-line"><span>Total MRP</span><span id="mrpTot">₹0</span></div>
+        <div class="price-line save"><span>Bag Discount</span><span id="discTot">-₹0</span></div>
+        <div class="price-line"><span>Shipping Charges</span><span style="color:var(--ok);font-weight:700">FREE</span></div>
+        <div class="price-line" id="codRow" style="display:none"><span>COD Handling Fee</span><span id="codFeeTxt">₹30</span></div>
+        <div class="price-line grand"><span>Grand Total</span><span id="grandTot">₹0</span></div>
+      </div>
+
+      <!-- Step 1: Select Payment Method -->
+      <div class="d-card" id="stepPayment">
+        <div class="d-card-title"><span>Step 1 · Select Payment Method</span></div>
+        <div class="pay-opts">
+          <label class="pay-opt"><input type="radio" name="pm" value="UPI (GPay / PhonePe / Paytm)" checked> UPI (GPay / PhonePe / Paytm)</label>
+          <label class="pay-opt"><input type="radio" name="pm" value="Bank Transfer"> Direct Bank Transfer</label>
+          <label class="pay-opt"><input type="radio" name="pm" value="Cash on Delivery"> Cash on Delivery (+₹30)</label>
+        </div>
+        <div class="pay-box" id="payDetails"></div>
+      </div>
+
+      <!-- Step 2: Delivery Details -->
+      <div class="d-card">
+        <div class="d-card-title"><span>Step 2 · Customer &amp; Delivery Details</span></div>
+        <div class="fld">
+          <label for="custName">Full Name *</label>
+          <input id="custName" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div class="fld">
+          <label for="custPhone">Your 10-Digit WhatsApp Number *</label>
+          <input id="custPhone" type="tel" placeholder="e.g. 9876543210 (for order updates)" autocomplete="tel">
+        </div>
+        <div class="fld" style="margin-bottom:0">
+          <label for="custAddr">Delivery Address (Jammu / Pan-India) *</label>
+          <textarea id="custAddr" rows="3" placeholder="House No., Street, Landmark, City, Pincode" autocomplete="street-address"></textarea>
+        </div>
+      </div>
+
+      <!-- Step 3: Confirm Payment & Send on WhatsApp -->
+      <div class="d-card" style="margin-bottom:0">
+        <div class="d-card-title"><span>Step 3 · Auto-Send Order to WhatsApp</span></div>
+        <div class="err-msg" id="errMsg"></div>
+        <button type="button" class="wa-cta" id="sendWaBtn">
+          💬 Confirm Order &amp; Send to +91 9797787911
+        </button>
+
+        <div class="confirm-banner" id="confirmBanner">
+          <strong id="confHead">Order #AC000000 Ready!</strong>
+          <div id="confSub" style="color:var(--mute);margin-bottom:8px"></div>
+          <button type="button" class="chip-action solid" id="copyOrderBtn">Copy Order Message</button>
+          <a class="chip-action wa-ss" id="reopenWaLink" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; Send Screenshot</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// ====== SHOP OWNER CONFIGURATION ======
+const SHOP = {
+  whatsapp: "919797787911",       // Store WhatsApp number: +91 9797787911
+  upiId: "9797787911@upi",        // UPI ID (update if your UPI handle differs)
+  upiName: "Aditya Cosmetic",     // Payee display name
+  bank: "A/C Name: Aditya Cosmetic | UPI/PhonePe/GPay: 9797787911",
+  cod: 30                         // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
+};
+
+// ====== 20 CURATED NYKAA-STYLE BEAUTY PRODUCTS ======
+const PRODUCTS = [
+  {id:1,  n:"Matte Lipstick",            c:"Lips",      nav:"Makeup",    p:349,  mrp:499,  r:4.6, rev:412, tag:"12 Shades",          e:"💄", bg:"#ffe3ec", best:true,  d:"Velvet transfer-proof matte colour"},
+  {id:2,  n:"Glossy Lip Tint",           c:"Lips",      nav:"Makeup",    p:199,  mrp:275,  r:4.4, rev:289, tag:"Hydrating Shine",    e:"💋", bg:"#ffe8e5", best:false, d:"Juicy non-sticky tinted lip gloss"},
+  {id:3,  n:"Lip Balm SPF 15",           c:"Lips",      nav:"Makeup",    p:129,  mrp:160,  r:4.5, rev:530, tag:"Strawberry 5g",      e:"🍓", bg:"#ffeaef", best:false, d:"24-hour moisture with sun protection"},
+  {id:4,  n:"Liquid Foundation",         c:"Face",      nav:"Makeup",    p:599,  mrp:799,  r:4.7, rev:620, tag:"Medium Coverage 30ml",e:"🧴",bg:"#f9ebde", best:true,  d:"Weightless breathable skin finish"},
+  {id:5,  n:"Compact Powder",            c:"Face",      nav:"Makeup",    p:299,  mrp:399,  r:4.3, rev:198, tag:"Oil Control",        e:"🪞", bg:"#f7e6d9", best:false, d:"12-hour shine-free matte compact"},
+  {id:6,  n:"Blush Palette",             c:"Face",      nav:"Makeup",    p:449,  mrp:599,  r:4.6, rev:310, tag:"4 Soft Shades",      e:"🌸", bg:"#ffe2eb", best:true,  d:"Silky buildable rose & peach flush"},
+  {id:7,  n:"Kajal Pencil",              c:"Eyes",      nav:"Makeup",    p:149,  mrp:199,  r:4.8, rev:890, tag:"Smudge-Proof Black", e:"✏️", bg:"#ece7f2", best:true,  d:"24-hr waterproof intense jet black"},
+  {id:8,  n:"Waterproof Mascara",        c:"Eyes",      nav:"Makeup",    p:329,  mrp:449,  r:4.5, rev:345, tag:"Volume & Length",    e:"👁️", bg:"#e4e9f7", best:false, d:"Clump-free dramatic lash lift"},
+  {id:9,  n:"Eyeshadow Palette",         c:"Eyes",      nav:"Makeup",    p:549,  mrp:749,  r:4.7, rev:470, tag:"12 Nude & Glam Shades",e:"🎨",bg:"#f3e4f7", best:true,  d:"High-pigment mattes & foil shimmers"},
+  {id:10, n:"Vitamin C Serum",           c:"Skincare",  nav:"Skin",      p:699,  mrp:899,  r:4.8, rev:740, tag:"10% Vit C • 30ml",   e:"🍊", bg:"#fff0d9", best:true,  d:"Fades dark spots & boosts radiance"},
+  {id:11, n:"Aloe Face Wash",            c:"Skincare",  nav:"Skin",      p:219,  mrp:279,  r:4.4, rev:380, tag:"Gentle Cleanser",    e:"🌿", bg:"#e3f5e6", best:false, d:"Soap-free soothing daily gel wash"},
+  {id:12, n:"Moisturiser SPF 30",        c:"Skincare",  nav:"Skin",      p:399,  mrp:499,  r:4.6, rev:510, tag:"Non-Greasy 50g",     e:"☀️", bg:"#fff5d6", best:false, d:"Hyaluronic hydration + UVA/UVB shield"},
+  {id:13, n:"Argan Hair Oil",            c:"Hair",      nav:"Hair",      p:379,  mrp:499,  r:4.5, rev:295, tag:"Frizz Control 100ml",e:"💧", bg:"#faeed9", best:false, d:"Moroccan argan shine & split-end care"},
+  {id:14, n:"Nail Polish Set",           c:"Nails",     nav:"Makeup",    p:259,  mrp:349,  r:4.3, rev:215, tag:"6 Glossy Colours",   e:"💅", bg:"#ffe0ec", best:false, d:"Chip-resistant salon gel finish"},
+  {id:15, n:"Perfume Mist",              c:"Fragrance", nav:"Fragrance", p:499,  mrp:699,  r:4.7, rev:410, tag:"Rose & Musk 100ml",  e:"🌹", bg:"#ffe3ed", best:true,  d:"Fresh floral mist that lingers all day"},
+  {id:16, n:"24K Rose Gold Elixir",      c:"Skincare",  nav:"Skin",      p:899,  mrp:1199, r:4.9, rev:185, tag:"Bridal Glow Oil 30ml",e:"✨",bg:"#fdf0dc", best:true,  d:"Infused with 24K gold flakes & rosehip"},
+  {id:17, n:"Saffron Night Cream",       c:"Skincare",  nav:"Skin",      p:649,  mrp:849,  r:4.6, rev:260, tag:"Kashmiri Kesar 50g", e:"🏺", bg:"#fce8dc", best:false, d:"Overnight skin brightening & repair"},
+  {id:18, n:"Velvet Oud Eau de Parfum",  c:"Fragrance", nav:"Fragrance", p:999,  mrp:1399, r:4.8, rev:320, tag:"Long-Lasting 50ml",  e:"🥀", bg:"#f5e3ea", best:true,  d:"Rich Arabian oud, amber & damask rose"},
+  {id:19, n:"Keratin Hair Masque",       c:"Hair",      nav:"Hair",      p:529,  mrp:699,  r:4.5, rev:230, tag:"Deep Spa Repair 200g",e:"🥥",bg:"#f4ece1", best:false, d:"Restores silky smoothness in 10 mins"},
+  {id:20, n:"Royal Bridal Trousseau",    c:"Bridal",    nav:"Bridal & Luxe",p:1899,mrp:2599,r:4.9, rev:142, tag:"7-Piece Complete Kit",e:"👑",bg:"#ffe3ee", best:true,  d:"Complete wedding vanity box with pouch"}
+];
+
+const NAV_ITEMS = ["All", "Makeup", "Skin", "Hair", "Fragrance", "Bridal & Luxe", "Bestsellers"];
+const BUBBLE_CATS = [
+  { key:"All",       label:"All Beauty", icon:"✨", bg:"#ffe3ee" },
+  { key:"Lips",      label:"Lips",       icon:"💄", bg:"#ffd6e5" },
+  { key:"Face",      label:"Face",       icon:"🌸", bg:"#f9e8dc" },
+  { key:"Eyes",      label:"Eyes",       icon:"👁️", bg:"#eae3f5" },
+  { key:"Skincare",  label:"Skincare",   icon:"🍊", bg:"#fff0d6" },
+  { key:"Hair",      label:"Hair",       icon:"💧", bg:"#e3f4e8" },
+  { key:"Fragrance", label:"Fragrance",  icon:"🌹", bg:"#ffe0eb" },
+  { key:"Bridal",    label:"Bridal",     icon:"👑", bg:"#fce6d8" }
+];
+
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+
+let cart = {};
+let wishlist = [];
+let activeNav = "All";
+let activeBubble = "All";
+let onlyWish = false;
+let searchTerm = "";
+let sortBy = "featured";
+let lastOrderMsg = "";
+
+try { cart = JSON.parse(localStorage.getItem("ac_nykaa_cart") || "{}"); } catch(e) {}
+try { wishlist = JSON.parse(localStorage.getItem("ac_nykaa_wish") || "[]"); } catch(e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem("ac_nykaa_cart", JSON.stringify(cart));
+    localStorage.setItem("ac_nykaa_wish", JSON.stringify(wishlist));
+  } catch(e) {}
+}
+
+function copyText(text, btn) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch(e) {}
+  document.body.removeChild(ta);
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => btn.textContent = old, 1400);
+  }
+}
+
+function renderNavAndBubbles() {
+  $("#navTabs").innerHTML = NAV_ITEMS.map(item =>
+    `<button type="button" class="nav-tab${!onlyWish && activeNav === item ? " on" : ""}" data-nav="${item}">${item}</button>`
+  ).join("");
+
+  $("#catBubbles").innerHTML = BUBBLE_CATS.map(b =>
+    `<button type="button" class="bubble${!onlyWish && activeBubble === b.key ? " on" : ""}" data-bub="${b.key}">
+      <div class="bubble-circle" style="background:${b.bg}">${b.icon}</div>
+      <span>${b.label}</span>
+    </button>`
+  ).join("");
+
+  $("#wc").textContent = wishlist.length;
+  $("#wishFilterBtn").classList.toggle("active", onlyWish);
+}
+
+function getFilteredProducts() {
+  let list = PRODUCTS.filter(p => {
+    if (onlyWish && !wishlist.includes(p.id)) return false;
+    if (activeNav !== "All") {
+      if (activeNav === "Bestsellers" && !p.best) return false;
+      if (activeNav !== "Bestsellers" && p.nav !== activeNav) return false;
+    }
+    if (activeBubble !== "All" && p.c !== activeBubble) return false;
+    if (searchTerm) {
+      const hay = `${p.n} ${p.c} ${p.nav} ${p.tag} ${p.d}`.toLowerCase();
+      if (!hay.includes(searchTerm)) return false;
+    }
+    return true;
+  });
+
+  if (sortBy === "low") list = [...list].sort((a, b) => a.p - b.p);
+  else if (sortBy === "high") list = [...list].sort((a, b) => b.p - a.p);
+  else if (sortBy === "rating") list = [...list].sort((a, b) => b.r - a.r);
+
+  return list;
+}
+
+function renderGrid() {
+  const list = getFilteredProducts();
+  $("#prodCount").innerHTML = onlyWish
+    ? `Showing <b>${list.length}</b> wishlisted item${list.length === 1 ? "" : "s"}`
+    : `Showing <b>${list.length}</b> beauty product${list.length === 1 ? "" : "s"}`;
+
+  if (!list.length) {
+    $("#grid").innerHTML = `<div class="empty"><h3>No products found</h3><p>Try clearing your search or switching category filters.</p></div>`;
+    return;
+  }
+
+  $("#grid").innerHTML = list.map(p => {
+    const off = Math.round(((p.mrp - p.p) / p.mrp) * 100);
+    const liked = wishlist.includes(p.id);
+    return `
+      <article class="card">
+        <span class="badge-top ${p.best ? "badge-best" : "badge-offer"}">${p.best ? "BESTSELLER" : "OFFER"}</span>
+        <button type="button" class="heart-btn${liked ? " liked" : ""}" data-wish="${p.id}" aria-label="Toggle wishlist">${liked ? "♥" : "♡"}</button>
+        <div class="pic-box" style="background:${p.bg}">
+          <span class="pic-emoji">${p.e}</span>
+          <span class="shade-pill">${p.tag}</span>
+        </div>
+        <div class="card-body">
+          <div class="brand-tag">Aditya Cosmetic</div>
+          <h3 class="prod-title">${p.n}</h3>
+          <div class="prod-desc">${p.d}</div>
+          <div class="rating-row">
+            <span class="star-pill">★ ${p.r.toFixed(1)}</span>
+            <span class="rev-cnt">(${p.rev})</span>
+          </div>
+          <div class="price-row">
+            <span class="sell-price">${inr(p.p)}</span>
+            <span class="mrp-price">${inr(p.mrp)}</span>
+            <span class="off-tag">${off}% OFF</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-add" data-add="${p.id}">Add to Bag</button>
+            <button type="button" class="btn-buy" data-buy="${p.id}">Buy Now</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function getValidCartIds() {
+  return Object.keys(cart).filter(id => cart[id] > 0 && PRODUCTS.some(p => p.id == id));
+}
+
+function calcTotals() {
+  const ids = getValidCartIds();
+  let mrpSum = 0;
+  let sellSum = 0;
+  ids.forEach(id => {
+    const prod = PRODUCTS.find(p => p.id == id);
+    mrpSum += prod.mrp * cart[id];
+    sellSum += prod.p * cart[id];
+  });
+  const pm = document.querySelector('input[name="pm"]:checked').value;
+  const codFee = (sellSum > 0 && pm === "Cash on Delivery") ? SHOP.cod : 0;
+  return {
+    mrpSum,
+    sellSum,
+    discount: mrpSum - sellSum,
+    codFee,
+    grandTotal: sellSum + codFee,
+    pm
+  };
+}
+
+function updatePaymentUI() {
+  const { grandTotal, codFee, pm } = calcTotals();
+  $("#codRow").style.display = codFee > 0 ? "flex" : "none";
+  $("#codFeeTxt").textContent = inr(codFee);
+  $("#grandTot").textContent = inr(grandTotal);
+
+  const ssMsg = `Hi Aditya Cosmetic! Here is my payment screenshot of ${inr(grandTotal)} for my order.`;
+  const ssWaUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(ssMsg)}`;
+
+  let html = "";
+  if (pm.startsWith("UPI")) {
+    const upiLink = `upi://pay?pa=${encodeURIComponent(SHOP.upiId)}&pn=${encodeURIComponent(SHOP.upiName)}&am=${grandTotal}&cu=INR`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
+    html = `
+      <div class="qr-flex">
+        <img class="qr-img" src="${qrUrl}" alt="UPI QR Code" onerror="this.style.display='none'">
+        <div style="flex:1;min-width:170px">
+          <div>Pay <b>${inr(grandTotal)}</b> via UPI:</div>
+          <div style="font-weight:800;color:var(--pink);margin:2px 0">${SHOP.upiId}</div>
+          <a class="chip-action solid" href="${upiLink}">Open UPI App</a>
+          <button type="button" class="chip-action" id="copyUpiBtn">Copy UPI ID</button>
+          <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
+        </div>
+      </div>
+      <div style="color:var(--mute);font-size:.78rem;margin-top:8px">After paying, fill your details below &amp; tap <b>Confirm Order</b> to auto-send your order &amp; payment screenshot to <b>+91 9797787911</b>.</div>
+    `;
+  } else if (pm === "Bank Transfer") {
+    html = `
+      <div style="font-weight:600;margin-bottom:4px">${SHOP.bank}</div>
+      <button type="button" class="chip-action" id="copyBankBtn">Copy Details</button>
+      <a class="chip-action wa-ss" href="${ssWaUrl}" target="_blank" rel="noopener">📸 Send Screenshot on WhatsApp</a>
+      <div style="color:var(--mute);font-size:.78rem;margin-top:6px">Transfer <b>${inr(grandTotal)}</b> and share the receipt on WhatsApp (+91 9797787911).</div>
+    `;
+  } else {
+    html = `Pay <b>${inr(grandTotal)}</b> in cash upon doorstep delivery.${SHOP.cod ? ` Includes ${inr(SHOP.cod)} COD handling fee.` : ""}`;
+  }
+  $("#payDetails").innerHTML = html;
+}
+
+function renderBag() {
+  const ids = getValidCartIds();
+  const totalQty = ids.reduce((sum, id) => sum + cart[id], 0);
+  $("#cc").textContent = totalQty;
+  $("#drawerCount").textContent = totalQty;
+
+  if (!ids.length) {
+    $("#bagItems").innerHTML = `<p style="color:var(--mute);font-size:.88rem;margin:4px 0">Your beauty bag is empty. Add products from the catalog!</p>`;
+  } else {
+    $("#bagItems").innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      return `
+        <div class="bag-item">
+          <div class="bag-item-info">
+            <div class="bag-thumb" style="background:${p.bg}">${p.e}</div>
+            <div>
+              <div style="font-weight:700;font-size:.9rem">${p.n}</div>
+              <div style="font-size:.78rem;color:var(--mute)">${inr(p.p)} <span style="text-decoration:line-through">${inr(p.mrp)}</span></div>
+            </div>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" data-dec="${id}" aria-label="Decrease">−</button>
+            <span>${cart[id]}</span>
+            <button type="button" data-inc="${id}" aria-label="Increase">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const { mrpSum, discount } = calcTotals();
+  $("#mrpTot").textContent = inr(mrpSum);
+  $("#discTot").textContent = "-" + inr(discount);
+  updatePaymentUI();
+  saveState();
+}
+
+function openBagDrawer(scrollToPay = false) {
+  $("#overlay").classList.add("open");
+  if (scrollToPay) {
+    setTimeout(() => {
+      const el = $("#stepPayment");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 70);
+  }
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+
+  // Category Nav Tabs
+  if (t.dataset.nav) {
+    onlyWish = false;
+    activeNav = t.dataset.nav;
+    activeBubble = "All";
+    renderNavAndBubbles();
+    renderGrid();
+  }
+
+  // Circular Category Bubbles
+  const bub = t.closest("[data-bub]");
+  if (bub) {
+    onlyWish = false;
+    activeBubble = bub.dataset.bub;
+    activeNav = "All";
+    renderNavAndBubbles();
+    renderGrid();
+  }
+
+  // Wishlist Toggle
+  if (t.dataset.wish) {
+    const id = Number(t.dataset.wish);
+    if (wishlist.includes(id)) wishlist = wishlist.filter(x => x !== id);
+    else wishlist.push(id);
+    saveState();
+    renderNavAndBubbles();
+    renderGrid();
+  }
+
+  // Add to Bag
+  if (t.dataset.add) {
+    const id = t.dataset.add;
+    cart[id] = (cart[id] || 0) + 1;
+    renderBag();
+    t.textContent = "Added ✓";
+    setTimeout(() => { t.textContent = "Add to Bag"; }, 850);
+  }
+
+  // Buy Now -> Add & Jump straight to Step 1 Payment
+  if (t.dataset.buy) {
+    const id = t.dataset.buy;
+    cart[id] = (cart[id] || 0) + 1;
+    renderBag();
+    openBagDrawer(true);
+  }
+
+  // Bag Quantity Controls
+  if (t.dataset.inc) {
+    cart[t.dataset.inc]++;
+    renderBag();
+  }
+  if (t.dataset.dec) {
+    if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec];
+    renderBag();
+  }
+
+  // Close Drawer
+  if (t.id === "closeDrawerBtn" || t.id === "overlay") {
+    $("#overlay").classList.remove("open");
+  }
+
+  // Copy Buttons
+  if (t.id === "copyUpiBtn") copyText(SHOP.upiId, t);
+  if (t.id === "copyBankBtn") copyText(SHOP.bank, t);
+  if (t.id === "copyOrderBtn" && lastOrderMsg) copyText(lastOrderMsg, t);
+});
+
+$("#logoReset").onclick = e => {
+  e.preventDefault();
+  onlyWish = false;
+  activeNav = "All";
+  activeBubble = "All";
+  searchTerm = "";
+  $("#q").value = "";
+  renderNavAndBubbles();
+  renderGrid();
+};
+
+$("#wishFilterBtn").onclick = () => {
+  onlyWish = !onlyWish;
+  renderNavAndBubbles();
+  renderGrid();
+};
+
+$("#ctaBestsellers").onclick = () => {
+  onlyWish = false;
+  activeNav = "Bestsellers";
+  activeBubble = "All";
+  renderNavAndBubbles();
+  renderGrid();
+  $("#grid").scrollIntoView({ behavior: "smooth" });
+};
+
+$("#ctaBridal").onclick = () => {
+  onlyWish = false;
+  activeNav = "All";
+  activeBubble = "Bridal";
+  renderNavAndBubbles();
+  renderGrid();
+  $("#grid").scrollIntoView({ behavior: "smooth" });
+};
+
+$("#openBagBtn").onclick = () => openBagDrawer(false);
+$("#q").oninput = e => { searchTerm = e.target.value.trim().toLowerCase(); renderGrid(); };
+$("#sortSel").onchange = e => { sortBy = e.target.value; renderGrid(); };
+document.querySelectorAll('input[name="pm"]').forEach(r => r.onchange = updatePaymentUI);
+
+// Step 3: Confirm Payment & Auto-Send Order on WhatsApp to +91 9797787911
+$("#sendWaBtn").onclick = () => {
+  const ids = getValidCartIds();
+  const name = $("#custName").value.trim();
+  const phone = $("#custPhone").value.trim();
+  const addr = $("#custAddr").value.trim();
+  const err = $("#errMsg");
+
+  if (!ids.length) {
+    err.textContent = "Your bag is empty. Please add at least one product.";
+    return;
+  }
+  if (!name || !/^\+?[0-9\s-]{10,15}$/.test(phone) || !addr) {
+    err.textContent = "Please enter your full name, valid 10-digit WhatsApp number, and delivery address.";
+    return;
+  }
+  err.textContent = "";
+
+  const orderId = "AC" + Date.now().toString().slice(-6);
+  const { mrpSum, discount, codFee, grandTotal, pm } = calcTotals();
+
+  const itemLines = ids.map(id => {
+    const p = PRODUCTS.find(x => x.id == id);
+    return `• ${p.n} (${p.tag}) × ${cart[id]} = ${inr(p.p * cart[id])}`;
+  });
+
+  const payStatus = pm.startsWith("UPI")
+    ? "UPI Payment (Attaching payment screenshot below)"
+    : pm === "Bank Transfer"
+      ? "Bank Transfer (Attaching payment screenshot below)"
+      : "Cash on Delivery (Pay on arrival)";
+
+  lastOrderMsg = [
+    `*ADITYA COSMETIC — NEW ORDER #${orderId}*`,
+    ``,
+    `*Items Ordered:*`,
+    ...itemLines,
+    ``,
+    `Total MRP: ${inr(mrpSum)}`,
+    `Bag Discount Saved: -${inr(discount)}`,
+    `Shipping: FREE`,
+    ...(codFee > 0 ? [`COD Fee: ${inr(codFee)}`] : []),
+    `*Grand Total Payable: ${inr(grandTotal)}*`,
+    ``,
+    `*Payment Method:* ${pm}`,
+    `*Payment Status:* ${payStatus}`,
+    ``,
+    `*Customer Details:*`,
+    `Name: ${name}`,
+    `Customer WhatsApp No: ${phone}`,
+    `Delivery Address: ${addr}`,
+    ``,
+    `Please confirm my order! (Sending payment screenshot in this chat)`
+  ].join("\n");
+
+  const waUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lastOrderMsg)}`;
+  $("#confHead").textContent = `Order #${orderId} Sent to WhatsApp (+91 9797787911)!`;
+  $("#confSub").textContent = `From Customer No: ${phone} • Total: ${inr(grandTotal)} (${pm}). Attach your payment screenshot in the WhatsApp chat!`;
+  $("#reopenWaLink").href = waUrl;
+  $("#confirmBanner").classList.add("show");
+
+  window.open(waUrl, "_blank");
+};
+
+renderNavAndBubbles();
+renderGrid();
+renderBag();
+</script>
+</body>
+</html>
